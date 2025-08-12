@@ -40,6 +40,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'  // JPA 데이터 접근
 	implementation 'org.springframework.boot:spring-boot-starter-security'  // Spring Security
 	implementation 'org.springframework.boot:spring-boot-starter-web'       // Spring Web MVC
+	implementation 'org.springframework.boot:spring-boot-starter-validation'  // Validation (Bean Validation)
 	
 	// ========================================
 	// JWT 토큰 관련 의존성
@@ -47,6 +48,13 @@ dependencies {
 	implementation 'io.jsonwebtoken:jjwt-api:0.12.3'        // JWT API (컴파일 시 필요)
 	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.3'          // JWT 구현체 (런타임 시 필요)
 	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.3'       // JWT Jackson 직렬화 (런타임 시 필요)
+	
+	// ========================================
+	// AWS SDK v2 관련 의존성
+	// ========================================
+	implementation 'software.amazon.awssdk:s3:2.24.12'      // AWS S3 서비스
+	implementation 'software.amazon.awssdk:sts:2.24.12'     // AWS Security Token Service
+	implementation 'software.amazon.awssdk:iam:2.24.12'     // AWS Identity and Access Management
 	
 	// ========================================
 
