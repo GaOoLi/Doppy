@@ -1,0 +1,82 @@
+// ========================================
+// JWT 토큰 기반 로그인 시스템 빌드 설정
+// ========================================
+
+// Spring Boot 플러그인 설정
+plugins {
+	id 'java'  // Java 플러그인
+	id 'org.springframework.boot' version '3.5.3'  // Spring Boot 플러그인 (버전 3.5.3)
+	id 'io.spring.dependency-management' version '1.1.7'  // Spring 의존성 관리 플러그인
+}
+
+// 프로젝트 기본 정보
+group = 'com.example.jwt'  // 프로젝트 그룹 ID
+version = '0.0.1-SNAPSHOT'  // 프로젝트 버전
+
+// Java 버전 설정
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)  // Java 17 사용
+	}
+}
+
+// 컴파일 설정
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor  // 컴파일 시에만 필요한 의존성 설정
+	}
+}
+
+// 의존성 저장소 설정
+repositories {
+	mavenCentral()  // Maven 중앙 저장소 사용
+}
+
+// 프로젝트 의존성 설정
+dependencies {
+	// ========================================
+	// Spring Boot 핵심 의존성
+	// ========================================
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'  // JPA 데이터 접근
+	implementation 'org.springframework.boot:spring-boot-starter-security'  // Spring Security
+	implementation 'org.springframework.boot:spring-boot-starter-web'       // Spring Web MVC
+	
+	// ========================================
+	// JWT 토큰 관련 의존성
+	// ========================================
+	implementation 'io.jsonwebtoken:jjwt-api:0.12.3'        // JWT API (컴파일 시 필요)
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.3'          // JWT 구현체 (런타임 시 필요)
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.3'       // JWT Jackson 직렬화 (런타임 시 필요)
+	
+	// ========================================
+
+	// ========================================
+	// 개발 도구 및 유틸리티
+	// ========================================
+	compileOnly 'org.projectlombok:lombok'  // Lombok (코드 생성 라이브러리)
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'  // 개발 도구 (자동 재시작 등)
+	
+	// ========================================
+	// 데이터베이스 의존성
+	// ========================================
+	runtimeOnly 'com.h2database:h2'                    // H2 인메모리 데이터베이스
+	runtimeOnly 'com.mysql:mysql-connector-j'          // MySQL 커넥터 (필요시 사용)
+	
+	// ========================================
+	// 어노테이션 프로세서
+	// ========================================
+	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'  // 설정 프로세서
+	annotationProcessor 'org.projectlombok:lombok'  // Lombok 어노테이션 프로세서
+	
+	// ========================================
+	// 테스트 의존성
+	// ========================================
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'  // Spring Boot 테스트
+	testImplementation 'org.springframework.security:spring-security-test'  // Spring Security 테스트
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'  // JUnit 플랫폼 런처
+}
+
+// 테스트 설정
+tasks.named('test') {
+	useJUnitPlatform()  // JUnit 5 플랫폼 사용
+}
